@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>SMKN 4 Buton Utara - Sekolah Vokasi Modern</title>
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <!-- AOS Animasi -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f8fafc;
+            color: #0f172a;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, .logo-text, .nav-links a {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #e2e8f0;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1e4a76;
+            border-radius: 10px;
+        }
+
+        /* Navbar Modern */
+        .navbar {
+            background: rgba(255, 255, 255, 0.96);
+            backdrop-filter: blur(12px);
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05), 0 8px 20px rgba(0,0,0,0.02);
+            padding: 1rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .logo-icon {
+            background: linear-gradient(135deg, #1e4a76, #2c6e9e);
+            width: 40px;
+            height: 40px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.3rem;
+        }
+        .logo-text h2 {
+            font-size: 1.4rem;
+            background: linear-gradient(135deg, #0f2b3d, #1e5a7d);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        .logo-text p {
+            font-size: 0.7rem;
+            letter-spacing: 1px;
+            color: #475569;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+        .nav-links a {
+            text-decoration: none;
+            font-weight: 600;
+            color: #1e293b;
+            transition: 0.2s;
+            font-size: 0.95rem;
+        }
+        .nav-links a:hover, .nav-links a.active {
+            color: #1e4a76;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(110deg, #eef2ff 0%, #ffffff 70%);
+            padding: 5rem 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+        .hero-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 2rem;
+        }
+        .hero-text {
+            flex: 1;
+        }
+        .hero-badge {
+            background: #e0f2fe;
+            color: #0369a1;
+            padding: 0.3rem 1rem;
+            border-radius: 30px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            display: inline-block;
+            margin-bottom: 1rem;
+        }
+        .hero-text h1 {
+            font-size: 3.2rem;
+            font-weight: 800;
+            line-height: 1.2;
+            background: linear-gradient(to right, #0c4a6e, #2b5f8a);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        .hero-text p {
+            font-size: 1.1rem;
+            margin: 1.5rem 0;
+            color: #334155;
+            max-width: 500px;
+        }
+        .hero-img {
+            flex: 1;
+            text-align: center;
+        }
+        .hero-img i {
+            font-size: 12rem;
+            color: #2563eb;
+            opacity: 0.1;
+        }
+        .btn-group {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+        .btn {
+            padding: 0.8rem 1.8rem;
+            border-radius: 40px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .btn-primary {
+            background: #1e4a76;
+            color: white;
+            box-shadow: 0 8px 18px rgba(30, 74, 118, 0.2);
+        }
+        .btn-primary:hover {
+            background: #0f3b5e;
+            transform: translateY(-3px);
+        }
+        .btn-outline {
+            border: 2px solid #1e4a76;
+            color: #1e4a76;
+            background: transparent;
+        }
+        .btn-outline:hover {
+            background: #1e4a76;
+            color: white;
+        }
+
+        /* Container Umum */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 4rem 2rem;
+        }
+        .section-title {
+            font-size: 2.2rem;
+            font-weight: 700;
+            margin-bottom: 2rem;
+            position: relative;
+            display: inline-block;
+        }
+        .section-title:after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 70px;
+            height: 4px;
+            background: #1e4a76;
+            border-radius: 2px;
+        }
+        .section-desc {
+            color: #475569;
+            margin-bottom: 2rem;
+        }
+
+        /* Card Jurusan */
+        .jurusan-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 2rem;
+            margin-top: 1rem;
+        }
+        .jurusan-card {
+            background: white;
+            border-radius: 32px;
+            padding: 2rem 1.5rem;
+            transition: 0.3s ease;
+            box-shadow: 0 12px 30px rgba(0,0,0,0.05);
+            border: 1px solid rgba(0,0,0,0.03);
+            text-align: center;
+        }
+        .jurusan-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 24px 40px rgba(0,0,0,0.1);
+        }
+        .jurusan-icon {
+            width: 70px;
+            height: 70px;
+            background: #eef2ff;
+            border-radius: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.2rem;
+            font-size: 2rem;
+            color: #1e4a76;
+        }
+        .jurusan-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+        .badge-jurusan {
+            background: #e2e8f0;
+            padding: 0.2rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            display: inline-block;
+            margin: 0.5rem 0;
+        }
+
+        /* Statistik */
+        .stats {
+            background: linear-gradient(120deg, #0c2f44, #124263);
+            border-radius: 48px;
+            margin: 1rem 2rem;
+            padding: 3rem 2rem;
+            color: white;
+        }
+        .stats-grid {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 2rem;
+            text-align: center;
+        }
+        .stat-item .number {
+            font-size: 2.5rem;
+            font-weight: 800;
+        }
+
+        /* Prestasi & Galeri mini */
+        .prestasi-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+        .prestasi-item {
+            background: white;
+            border-radius: 20px;
+            padding: 1rem 1.5rem;
+            flex: 1;
+            min-width: 180px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+            border-left: 5px solid #1e4a76;
+        }
+
+        /* Footer */
+        footer {
+            background: #0b1c28;
+            color: #94a3b8;
+            padding: 3rem 2rem 1.5rem;
+            margin-top: 3rem;
+        }
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+        }
+        .footer-col h4 {
+            color: white;
+            margin-bottom: 1rem;
+        }
+        .footer-col p, .footer-col a {
+            color: #cbd5e1;
+            text-decoration: none;
+            line-height: 1.6;
+        }
+        .copyright {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid #1e2f3c;
+            margin-top: 2rem;
+        }
+
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            .hero-text h1 {
+                font-size: 2.2rem;
+            }
+            .container {
+                padding: 2rem 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<nav class="navbar">
+    <div class="logo">
+        <div class="logo-icon"><i class="fas fa-graduation-cap"></i></div>
+        <div class="logo-text">
+            <h2>SMKN 4 Buton Utara</h2>
+            <p>VOKASI | INOVATIF | PRESTASI</p>
+        </div>
+    </div>
+    <ul class="nav-links">
+        <li><a href="#" class="active">Beranda</a></li>
+        <li><a href="#jurusan">Jurusan</a></li>
+        <li><a href="#profil">Profil</a></li>
+        <li><a href="#kontak">Kontak</a></li>
+    </ul>
+</nav>
+
+<!-- Hero -->
+<section class="hero">
+    <div class="hero-container">
+        <div class="hero-text" data-aos="fade-right">
+            <span class="hero-badge"><i class="fas fa-star"></i> SMK Pusat Keunggulan</span>
+            <h1>Siap Membangun <br>Generasi Digital & Industri</h1>
+            <p>SMKN 4 Buton Utara hadir dengan 4 kompetensi keahlian unggulan: TKJ, Akuntansi, TKP, dan TITL. Kurikulum industri, guru profesional, link & match dengan dunia kerja.</p>
+            <div class="btn-group">
+                <a href="#" class="btn btn-primary"><i class="fas fa-paper-plane"></i> Daftar PPDB 2026</a>
+                <a href="#jurusan" class="btn btn-outline"><i class="fas fa-book-open"></i> Lihat Jurusan</a>
+            </div>
+        </div>
+        <div class="hero-img" data-aos="fade-left">
+            <i class="fas fa-chalkboard-user"></i>
+        </div>
+    </div>
+</section>
+
+<!-- 4 Jurusan Unggulan -->
+<div class="container" id="jurusan">
+    <h2 class="section-title">Kompetensi Keahlian</h2>
+    <p class="section-desc">SMKN 4 Buton Utara membuka 4 jurusan yang siap mencetak tenaga kerja profesional dan berdaya saing global.</p>
+    <div class="jurusan-grid">
+        <!-- TKJ -->
+        <div class="jurusan-card" data-aos="zoom-in">
+            <div class="jurusan-icon"><i class="fas fa-network-wired"></i></div>
+            <h3>TKJ</h3>
+            <div class="badge-jurusan">Teknik Komputer & Jaringan</div>
+            <p>Mempelajari instalasi jaringan, server, keamanan siber, dan administrasi infrastruktur IT.</p>
+        </div>
+        <!-- Akuntansi -->
+        <div class="jurusan-card" data-aos="zoom-in" data-aos-delay="100">
+            <div class="jurusan-icon"><i class="fas fa-chart-line"></i></div>
+            <h3>Akuntansi</h3>
+            <div class="badge-jurusan">Keuangan & Perusahaan</div>
+            <p>Pencatatan keuangan, pajak, software akuntansi, serta analisis laporan keuangan modern.</p>
+        </div>
+        <!-- TKP (Teknik Konstruksi & Perumahan) -->
+        <div class="jurusan-card" data-aos="zoom-in" data-aos-delay="200">
+            <div class="jurusan-icon"><i class="fas fa-drafting-compass"></i></div>
+            <h3>TKP</h3>
+            <div class="badge-jurusan">Teknik Konstruksi & Perumahan</div>
+            <p>Gambar bangunan, estimasi biaya, survei tanah, dan manajemen proyek konstruksi.</p>
+        </div>
+        <!-- TITL (Teknik Instalasi Tenaga Listrik) -->
+        <div class="jurusan-card" data-aos="zoom-in" data-aos-delay="300">
+            <div class="jurusan-icon"><i class="fas fa-bolt"></i></div>
+            <h3>TITL</h3>
+            <div class="badge-jurusan">Teknik Instalasi Tenaga Listrik</div>
+            <p>Instalasi listrik rumah & industri, panel kontrol, motor listrik, dan energi terbarukan.</p>
+        </div>
+    </div>
+</div>
+
+<!-- Tentang Sekolah + Profil Singkat -->
+<div class="container" id="profil">
+    <div style="display: flex; flex-wrap: wrap; gap: 3rem; align-items: center;">
+        <div style="flex:1" data-aos="fade-right">
+            <h2 class="section-title" style="margin-bottom: 1rem;">Profil Sekolah</h2>
+            <p style="margin-bottom: 1rem;">SMKN 4 Buton Utara berdiri sejak 2018 dan terus berkembang menjadi sekolah vokasi terdepan di Kabupaten Buton Utara. Dengan tenaga pengajar tersertifikasi industri, kurikulum berbasis kompetensi, dan kerjasama dengan dunia usaha & industri.</p>
+            <p>Kami mengutamakan praktik langsung, magang di perusahaan mitra, serta sertifikasi keahlian bagi siswa sebelum lulus.</p>
+            <div style="margin-top: 1.5rem;">
+                <i class="fas fa-check-circle" style="color:#1e4a76;"></i> Lab Komputer & Jaringan <br>
+                <i class="fas fa-check-circle" style="color:#1e4a76;"></i> Lab Akuntansi & Simulasi Bisnis <br>
+                <i class="fas fa-check-circle" style="color:#1e4a76;"></i> Bengkel TKP & Gambar Teknik <br>
+                <i class="fas fa-check-circle" style="color:#1e4a76;"></i> Workshop Instalasi Listrik TITL
+            </div>
+        </div>
+        <div style="flex:1; background: #eef2ff; border-radius: 40px; padding: 2rem; text-align: center;" data-aos="fade-left">
+            <i class="fas fa-school" style="font-size: 5rem; color:#1e4a76;"></i>
+            <h3>Akreditasi A</h3>
+            <p>Unggul dalam mutu pendidikan vokasi</p>
+        </div>
+    </div>
+</div>
+
+<!-- Prestasi & Statistik -->
+<div class="stats">
+    <div class="stats-grid">
+        <div class="stat-item"><div class="number">97%</div><div>Kelulusan Tepat Waktu</div></div>
+        <div class="stat-item"><div class="number">60+</div><div>Mitra Industri</div></div>
+        <div class="stat-item"><div class="number">15+</div><div>Prestasi (LKS & Olimpiade)</div></div>
+        <div class="stat-item"><div class="number">850+</div><div>Siswa Aktif</div></div>
+    </div>
+</div>
+
+<!-- Prestasi terbaru -->
+<div class="container">
+    <h2 class="section-title">Prestasi & Alumni</h2>
+    <div class="prestasi-list">
+        <div class="prestasi-item"><i class="fas fa-trophy" style="color:#eab308;"></i> <strong>Juara 1 LKS TKJ</strong> - Tingkat Provinsi 2025</div>
+        <div class="prestasi-item"><i class="fas fa-medal"></i> <strong>Best Paper Akuntansi</strong> - Olimpiade Vokasi</div>
+        <div class="prestasi-item"><i class="fas fa-hard-hat"></i> <strong>Proyek Konstruksi Terbaik</strong> - TKP 2025</div>
+        <div class="prestasi-item"><i class="fas fa-plug"></i> <strong>Inovasi Panel Listrik Pintar</strong> - TITL</div>
+    </div>
+</div>
+
+<!-- Kontak & Alamat -->
+<div class="container" id="kontak">
+    <div style="display: flex; flex-wrap: wrap; gap: 2rem; background: white; border-radius: 48px; padding: 2rem; box-shadow: 0 12px 30px rgba(0,0,0,0.05);">
+        <div style="flex:1">
+            <h2 class="section-title" style="margin-top: 0;">Hubungi Kami</h2>
+            <p><i class="fas fa-map-marker-alt" style="color:#1e4a76; width: 30px;"></i> Jl. Poros Kulisusu, Desa Kulisusu, Kab. Buton Utara, Sulawesi Tenggara 93672</p>
+            <p><i class="fas fa-phone-alt"></i> +62 852 4077 8901</p>
+            <p><i class="fas fa-envelope"></i> info@smkn4butonutara.sch.id</p>
+            <p><i class="fab fa-instagram"></i> @smkn4_bu_official</p>
+            <div style="margin-top: 1.5rem;">
+                <a href="#" class="btn btn-primary" style="padding: 0.6rem 1.5rem;"><i class="fab fa-whatsapp"></i> WhatsApp Center</a>
+            </div>
+        </div>
+        <div style="flex:1; background: #eef2ff; border-radius: 32px; min-height: 200px; display: flex; align-items: center; justify-content: center;">
+            <i class="fas fa-map-pin" style="font-size: 3rem; color: #1e4a76;"></i> <span style="margin-left: 10px;">Lokasi strategis dekat pusat kota</span>
+        </div>
+    </div>
+</div>
+
+<footer>
+    <div class="footer-content">
+        <div class="footer-col">
+            <h4>SMKN 4 Buton Utara</h4>
+            <p>Membangun generasi unggul, berkarakter, dan siap kerja.</p>
+        </div>
+        <div class="footer-col">
+            <h4>Jurusan</h4>
+            <p>TKJ - Teknik Komputer Jaringan</p>
+            <p>Akuntansi</p>
+            <p>TKP - Teknik Konstruksi Perumahan</p>
+            <p>TITL - Teknik Instalasi Listrik</p>
+        </div>
+        <div class="footer-col">
+            <h4>Link Penting</h4>
+            <p><a href="#">PPDB Online</a></p>
+            <p><a href="#">Kalender Akademik</a></p>
+            <p><a href="#">E-Learning</a></p>
+        </div>
+    </div>
+    <div class="copyright">
+        &copy; 2026 SMKN 4 Buton Utara | All rights reserved | Website modern & responsif
+    </div>
+</footer>
+
+<!-- AOS & sedikit JS interaktif -->
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script>
+    AOS.init({
+        duration: 800,
+        once: true,
+        offset: 100
+    });
+
+    // Smooth scroll untuk anchor
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+            const target = document.querySelector(this.getAttribute('href'));
+            if(target) {
+                e.preventDefault();
+                target.scrollIntoView({ behavior: 'smooth' });
+            }
+        });
+    });
+</script>
+</body>
+</html>
